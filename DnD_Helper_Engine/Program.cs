@@ -14,9 +14,11 @@ namespace DnD_Helper_Engine
         [STAThread]
         static void Main()
         {
+
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1());
+            CharRepository.LoadCharacters();
+            Application.Run(new MainMenuForm());
         }
     }
 }

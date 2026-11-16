@@ -13,42 +13,37 @@ using System.Windows.Forms;
 using System.Text.Json;
 
 
-
-
 namespace DnD_Helper_Engine
 {
     public partial class Form1 : Form
     {
-        private Character user_character = new Character();
+        public Character user_character = new Character();
         public List<string> Chosen_major_characteristics = new List<string>();
         public List<string> Chosen_medium_characteristics = new List<string>();
         public List<string> Chosen_minor_characteristics = new List<string>();
 
-        private List<Character> allCharacters = new List<Character>();
-
-
+        public bool EnteredThroughAddCharacterButton { get; set; }
 
         public Form1()
         {
             InitializeComponent();
-
         }
 
         private void RefreshStatsBox()
         {
             string weaponText = "None";
             if (user_character.EquippedWeapon != null)
-            {  weaponText = user_character.EquippedWeapon.Name;}
+            { weaponText = user_character.EquippedWeapon.Name; }
 
             string armorText = "None";
             if (user_character.EquippedArmor != null)
-            { armorText = user_character.EquippedArmor.Name;}
-         
+            { armorText = user_character.EquippedArmor.Name; }
+
 
 
 
             string strongText = "";
-            for (int i = 0; i < user_character.StrongAbilities.Count; i++) 
+            for (int i = 0; i < user_character.StrongAbilities.Count; i++)
             {
                 if (i > 0 && i % 2 == 0)
                     strongText += ", \n";
@@ -58,8 +53,8 @@ namespace DnD_Helper_Engine
                     strongText += ", ";
             }
 
-            
-                string weakText = "";
+
+            string weakText = "";
             if (user_character.StrongAbilities.Count == 6)
             {
                 for (int i = 0; i < user_character.WeakAbilities.Count; i++)
@@ -75,17 +70,17 @@ namespace DnD_Helper_Engine
 
 
             string mediumText = "";
-    for (int i = 0; i < Chosen_medium_characteristics.Count; i++)
-    {
-        if (i > 0 && i % 2 == 0)      // after every 2 items
-            mediumText += ",\n";
+            for (int i = 0; i < Chosen_medium_characteristics.Count; i++)
+            {
+                if (i > 0 && i % 2 == 0)      // after every 2 items
+                    mediumText += ",\n";
 
-        mediumText += Chosen_medium_characteristics[i];
+                mediumText += Chosen_medium_characteristics[i];
 
-        // add a comma if it’s not the last item in the current line and not at a newline break
-        if (i % 2 == 0 && i + 1 < Chosen_medium_characteristics.Count)
-            mediumText += ", ";
-    }
+                // add a comma if it’s not the last item in the current line and not at a newline break
+                if (i % 2 == 0 && i + 1 < Chosen_medium_characteristics.Count)
+                    mediumText += ", ";
+            }
 
             Stats_Characteristics_and_stuff_lbl.Text = "Characteristics\n\n" +
                 $"Major: {string.Join(", ", Chosen_major_characteristics)}\n\n" +
@@ -98,15 +93,25 @@ namespace DnD_Helper_Engine
                 $"Weapon: {weaponText}\n" +
                 $"Armor: {armorText}";
 
+            if (Chosen_major_characteristics.Contains("Constitution"))
+            { user_character.HealthPoints = 18; }
+
+            if (Chosen_medium_characteristics.Contains("Constitution"))
+            { user_character.HealthPoints = 12; }
+
+            if (Chosen_minor_characteristics.Contains("Constitution"))
+            { user_character.HealthPoints = 6; }
+
+
 
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
-         
+
             var armorList = new List<Armor>
             {
-    new Armor { Name = "Select armor..." }     
+    new Armor { Name = "Select armor..." }
              };
             armorList.AddRange(ArmorRepository.allArmor);
 
@@ -116,7 +121,7 @@ namespace DnD_Helper_Engine
 
             var weaponList = new List<Weapon>
             {
-    new Melee_Weapon { Name = "Select a weapon..." }       
+    new Melee_Weapon { Name = "Select a weapon..." }
              };
             weaponList.AddRange(WeaponRepository.AllWeapons);
 
@@ -124,11 +129,8 @@ namespace DnD_Helper_Engine
             ComboBox_Weapons.DataSource = weaponList;
             ComboBox_Weapons.DisplayMember = "Name";
             ComboBox_Weapons.SelectedIndex = 0;
-            
+
         }
-
-     
-
 
         private void Text_box_name_enter_KeyDown(object sender, KeyEventArgs e)
         {
@@ -138,13 +140,13 @@ namespace DnD_Helper_Engine
 
                 if (!string.IsNullOrEmpty(charName) && Text_box_name_enter.Text != "test" && charName.Length < 15)
                 {
-                 
+
                     Stats_Name_lbl.Text = charName;
                     user_character.charName = charName;
 
                 }
-                
-                else if(charName.Length >= 15 )
+
+                else if (charName.Length >= 15)
                 {
                     MessageBox.Show("This name is too long.");
                 }
@@ -199,9 +201,11 @@ namespace DnD_Helper_Engine
             else if (e.NewValue == CheckState.Unchecked)
             {
                 Chosen_major_characteristics.Remove(item);
-                
+
             }
             user_character.MajorCharacteristics = Chosen_major_characteristics;
+
+
 
             RefreshStatsBox();
         }
@@ -314,7 +318,7 @@ namespace DnD_Helper_Engine
                 .Where(a => !user_character.StrongAbilities.Contains(a))
                 .ToList();
 
-           RefreshStatsBox();
+            RefreshStatsBox();
         }
 
         private void ComboBox_Weapons_SelectedIndexChanged(object sender, EventArgs e)
@@ -323,18 +327,18 @@ namespace DnD_Helper_Engine
             if (SelectedWeapon != null && SelectedWeapon.Name != "Select a weapon...")
             {
                 user_character.EquippedWeapon = SelectedWeapon;
-                
+
             }
             RefreshStatsBox();
 
         }
         private void ComboBox_Weapons_MouseHover(object sender, EventArgs e)
-        { 
-            if(ComboBox_Weapons.SelectedItem is Weapon w && w.Name != "Select a weapon...")
+        {
+            if (ComboBox_Weapons.SelectedItem is Weapon w && w.Name != "Select a weapon...")
             {
                 generalTip.SetToolTip(ComboBox_Weapons, $"Damage: {w.Damage} \nEffect: {w.SpecialEffect}");
-            }    
-            else if(ComboBox_Weapons.SelectedItem is Weapon w2 &&  w2.Name == "Select a weapon...")
+            }
+            else if (ComboBox_Weapons.SelectedItem is Weapon w2 && w2.Name == "Select a weapon...")
             {
                 generalTip.SetToolTip(ComboBox_Weapons, "Select a weapon from the list below.");
             }
@@ -368,36 +372,44 @@ namespace DnD_Helper_Engine
         private void Create_Character_btn_Click(object sender, EventArgs e)
         {
             var result = MessageBox.Show(
-        "Are you sure you want to create this character?",
-        "Confirm Character Creation",
-        MessageBoxButtons.YesNo,
-        MessageBoxIcon.Question
-    );
+                "Are you sure you want to create this character?",
+                "Confirm Character Creation",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
 
-            if (result == DialogResult.Yes)
+            if (result != DialogResult.Yes)
+                return;
+
+
+            bool added = CharRepository.AddCharacter(user_character);
+
+            if (!added)
             {
-                // Proceed to next form                                                //Add the main menu form here
-                /* NextForm nextForm = new NextForm(user_character);
-                 nextForm.Show();
-
-                 // Optionally hide the current one
-                 this.Hide();*/
-                MessageBox.Show("Yay!", "Success");
-
-                string jsonCharacter = JsonSerializer.Serialize<Character>(user_character);
-                File.WriteAllText("character.json", jsonCharacter);
-
-
+                MessageBox.Show("Maximum of 10 characters reached!");
+                return;
             }
+            if (!EnteredThroughAddCharacterButton)
+            {
+                BattleForm battleScreen = new BattleForm(user_character);
+                battleScreen.Show();
+
+                this.Close();
+            }
+
             else
             {
-                MessageBox.Show("Character creation cancelled.", "Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MainMenuForm MainMenuScreen = new MainMenuForm();
+                MainMenuScreen.Show();
+
+                this.Close();
             }
-
-
+           
         }
+   
     }
-}
+
+}   
     
 
 

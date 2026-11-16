@@ -8,9 +8,12 @@ namespace DnD_Helper_Engine
 {
     public class Armor
     {
+        public Armor() { }
+
         public string Name { get; set; }
         public string Type { get; set; }
         public string SpecialEffect { get; set; }
+        public int ArmorDice { get; set; }
     }
     public static class ArmorRepository
     {
