@@ -52,6 +52,7 @@
             All_Stats_lbl = new Label();
             Stats_Name_lbl = new Label();
             Stats_Characteristics_and_stuff_lbl = new Label();
+            Exit_btn = new Button();
             SuspendLayout();
             // 
             // CharacterCreatorNameLbl
@@ -308,6 +309,16 @@
             Stats_Characteristics_and_stuff_lbl.TabIndex = 23;
             Stats_Characteristics_and_stuff_lbl.Text = "Characteristics\r\n\r\nMajor:\r\n\r\nMedium:\r\n\r\nMinor:";
             // 
+            // Exit_btn
+            // 
+            Exit_btn.Location = new Point(12, 773);
+            Exit_btn.Name = "Exit_btn";
+            Exit_btn.Size = new Size(55, 35);
+            Exit_btn.TabIndex = 24;
+            Exit_btn.Text = "Exit";
+            Exit_btn.UseVisualStyleBackColor = true;
+            Exit_btn.Click += Exit_btn_Click;
+            // 
             // Form1
             // 
             AccessibleName = "";
@@ -315,6 +326,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Gray;
             ClientSize = new Size(1748, 821);
+            Controls.Add(Exit_btn);
             Controls.Add(Stats_Characteristics_and_stuff_lbl);
             Controls.Add(Stats_Name_lbl);
             Controls.Add(All_Stats_lbl);
@@ -371,6 +383,7 @@
         private System.Windows.Forms.Label All_Stats_lbl;
         private System.Windows.Forms.Label Stats_Name_lbl;
         private System.Windows.Forms.Label Stats_Characteristics_and_stuff_lbl;
+        private Button Exit_btn;
     }
 }
 

@@ -13,7 +13,7 @@ namespace DnD_Helper_Engine
 {
     public partial class MainMenuForm : Form
     {
-        
+
         public MainMenuForm()
         {
             InitializeComponent();
@@ -25,7 +25,7 @@ namespace DnD_Helper_Engine
         }
 
         private void Add_char_btn_Click(object sender, EventArgs e)
-        { 
+        {
             Form1 Character_create_form = new Form1();
             Character_create_form.EnteredThroughAddCharacterButton = true;
             Character_create_form.Show();
@@ -54,7 +54,7 @@ namespace DnD_Helper_Engine
             }
 
             // for now continuing with the hardcoded character
-            BattleForm battleScreen = new BattleForm(CharRepository.allCharacters[8]);
+            BattleForm battleScreen = new BattleForm(CharRepository.allCharacters[0]);
             battleScreen.Show();
             this.Hide();
         }
@@ -63,6 +63,12 @@ namespace DnD_Helper_Engine
         {
             DeleteCharForm deleteCharForm = new DeleteCharForm();
             deleteCharForm.Show();
+        }
+
+        private void ViewChar_btn_Click(object sender, EventArgs e)
+        {
+            ViewCharForm viewCharForm = new ViewCharForm();
+            viewCharForm.Show();
         }
     }
 }

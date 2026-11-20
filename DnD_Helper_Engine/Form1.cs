@@ -404,9 +404,15 @@ namespace DnD_Helper_Engine
 
                 this.Close();
             }
-           
+
         }
-   
+
+        private void Exit_btn_Click(object sender, EventArgs e)
+        {
+            MainMenuForm mainMenuForm = new MainMenuForm();
+            mainMenuForm.Show();
+            this.Close();
+        }
     }
 
 }   

@@ -112,11 +112,11 @@
             // 
             // Back_to_main_btn
             // 
-            Back_to_main_btn.Location = new Point(1240, 490);
+            Back_to_main_btn.Location = new Point(12, 525);
             Back_to_main_btn.Name = "Back_to_main_btn";
-            Back_to_main_btn.Size = new Size(86, 59);
+            Back_to_main_btn.Size = new Size(55, 35);
             Back_to_main_btn.TabIndex = 6;
-            Back_to_main_btn.Text = "Exit to main menu";
+            Back_to_main_btn.Text = "Exit";
             Back_to_main_btn.UseVisualStyleBackColor = true;
             Back_to_main_btn.Click += Back_to_main_btn_Click;
             // 
@@ -153,7 +153,7 @@
             // 
             VariousTests_lbl.AutoSize = true;
             VariousTests_lbl.Font = new Font("Segoe UI", 12.1636362F);
-            VariousTests_lbl.Location = new Point(166, 314);
+            VariousTests_lbl.Location = new Point(405, 75);
             VariousTests_lbl.Name = "VariousTests_lbl";
             VariousTests_lbl.Size = new Size(52, 25);
             VariousTests_lbl.TabIndex = 11;
@@ -183,7 +183,7 @@
             // ComboBox_CharacteristicTest
             // 
             ComboBox_CharacteristicTest.FormattingEnabled = true;
-            ComboBox_CharacteristicTest.Location = new Point(32, 371);
+            ComboBox_CharacteristicTest.Location = new Point(271, 132);
             ComboBox_CharacteristicTest.Name = "ComboBox_CharacteristicTest";
             ComboBox_CharacteristicTest.Size = new Size(139, 27);
             ComboBox_CharacteristicTest.TabIndex = 14;
@@ -192,14 +192,14 @@
             // ComboBox_AbilitiesTest
             // 
             ComboBox_AbilitiesTest.FormattingEnabled = true;
-            ComboBox_AbilitiesTest.Location = new Point(205, 371);
+            ComboBox_AbilitiesTest.Location = new Point(444, 132);
             ComboBox_AbilitiesTest.Name = "ComboBox_AbilitiesTest";
             ComboBox_AbilitiesTest.Size = new Size(139, 27);
             ComboBox_AbilitiesTest.TabIndex = 15;
             // 
             // Characteristics_testRoll_btn
             // 
-            Characteristics_testRoll_btn.Location = new Point(58, 404);
+            Characteristics_testRoll_btn.Location = new Point(297, 165);
             Characteristics_testRoll_btn.Name = "Characteristics_testRoll_btn";
             Characteristics_testRoll_btn.Size = new Size(86, 26);
             Characteristics_testRoll_btn.TabIndex = 16;
@@ -209,7 +209,7 @@
             // 
             // Abilities_testRoll_btn
             // 
-            Abilities_testRoll_btn.Location = new Point(231, 404);
+            Abilities_testRoll_btn.Location = new Point(470, 165);
             Abilities_testRoll_btn.Name = "Abilities_testRoll_btn";
             Abilities_testRoll_btn.Size = new Size(86, 26);
             Abilities_testRoll_btn.TabIndex = 17;
@@ -219,7 +219,7 @@
             // 
             // LiftPenalties_btn
             // 
-            LiftPenalties_btn.Location = new Point(32, 490);
+            LiftPenalties_btn.Location = new Point(271, 251);
             LiftPenalties_btn.Name = "LiftPenalties_btn";
             LiftPenalties_btn.Size = new Size(114, 26);
             LiftPenalties_btn.TabIndex = 18;

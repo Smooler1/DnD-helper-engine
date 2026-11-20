@@ -120,6 +120,7 @@
             ViewChar_btn.TabIndex = 6;
             ViewChar_btn.Text = "View Characters";
             ViewChar_btn.UseVisualStyleBackColor = true;
+            ViewChar_btn.Click += ViewChar_btn_Click;
             // 
             // MainMenuForm
             // 
