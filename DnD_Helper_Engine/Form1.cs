@@ -40,8 +40,6 @@ namespace DnD_Helper_Engine
             { armorText = user_character.EquippedArmor.Name; }
 
 
-
-
             string strongText = "";
             for (int i = 0; i < user_character.StrongAbilities.Count; i++)
             {
@@ -125,7 +123,6 @@ namespace DnD_Helper_Engine
              };
             weaponList.AddRange(WeaponRepository.AllWeapons);
 
-
             ComboBox_Weapons.DataSource = weaponList;
             ComboBox_Weapons.DisplayMember = "Name";
             ComboBox_Weapons.SelectedIndex = 0;
@@ -204,8 +201,6 @@ namespace DnD_Helper_Engine
 
             }
             user_character.MajorCharacteristics = Chosen_major_characteristics;
-
-
 
             RefreshStatsBox();
         }

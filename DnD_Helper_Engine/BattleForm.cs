@@ -259,8 +259,6 @@
         private void ComboBox_CharacteristicTest_SelectedIndexChanged(object sender, EventArgs e)
         {
             var selectedCharacteristic = ComboBox_CharacteristicTest.SelectedItem;
-
-
         }
 
         private void Characteristics_testRoll_btn_Click(object sender, EventArgs e)

@@ -26,7 +26,7 @@ namespace DnD_Helper_Engine
         }
         private void UpdateStats()
         {
-            statsName_lbl.Text = $"Name: {SelectedCharacter.charName}";
+            statsName_lbl.Text = $"{SelectedCharacter.charName}";
             statsHP.Text += $"{SelectedCharacter.HealthPoints}";
 
             string characteristics =
@@ -44,6 +44,13 @@ namespace DnD_Helper_Engine
 
             statsWeapon.Text = $"Weapon: \n{SelectedCharacter.EquippedWeapon?.Name ?? "None"}";
             statsArmor.Text = $"Armor: \n{SelectedCharacter.EquippedArmor?.Name ?? "None"}";
+        }
+
+        private void Edit_btn_Click(object sender, EventArgs e)
+        {
+            EditCharForm editForm = new EditCharForm(SelectedCharacter);
+            editForm.Show();
+            this.Close();
         }
     }
 }

@@ -34,6 +34,7 @@
             statsHP = new Label();
             statsWeapon = new Label();
             statsArmor = new Label();
+            Edit_btn = new Button();
             SuspendLayout();
             // 
             // statsName_lbl
@@ -97,11 +98,22 @@
             statsArmor.Text = "Armor";
             statsArmor.Click += label1_Click;
             // 
+            // Edit_btn
+            // 
+            Edit_btn.Location = new Point(592, 37);
+            Edit_btn.Name = "Edit_btn";
+            Edit_btn.Size = new Size(138, 54);
+            Edit_btn.TabIndex = 6;
+            Edit_btn.Text = "Edit character";
+            Edit_btn.UseVisualStyleBackColor = true;
+            Edit_btn.Click += Edit_btn_Click;
+            // 
             // CharStatsForm
             // 
             AutoScaleDimensions = new SizeF(8F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(742, 623);
+            Controls.Add(Edit_btn);
             Controls.Add(statsArmor);
             Controls.Add(statsWeapon);
             Controls.Add(statsHP);
@@ -122,5 +134,6 @@
         private Label statsHP;
         private Label statsWeapon;
         private Label statsArmor;
+        private Button Edit_btn;
     }
 }
