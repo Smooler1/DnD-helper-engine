@@ -18,9 +18,9 @@ namespace DnD_Helper_Engine
         public List<string> WeakAbilities { get; set; } = new List<string>();
         public Weapon EquippedWeapon { get; set; }
         public Armor EquippedArmor { get; set; }
-
         public int ToHitPenalty { get; set; } = 0;
         public int DamagePenalty { get; set; } = 0;
+        public List<InventoryItem> charInventory { get; set; } = new List<InventoryItem>();
 
         public void ResetPenalties()
         {

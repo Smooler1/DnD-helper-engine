@@ -1,16 +1,16 @@
-﻿    using System;
-    using System.Collections.Generic;
-    using System.ComponentModel;
-    using System.Data;
-    using System.Drawing;
-    using System.Linq;
-    using System.Text;
-    using System.Threading.Tasks;
-    using System.Windows.Forms;
-    using static System.Formats.Asn1.AsnWriter;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using static System.Formats.Asn1.AsnWriter;
 
-    namespace DnD_Helper_Engine
-    {
+namespace DnD_Helper_Engine
+{
 
     public partial class BattleForm : Form
     {
@@ -52,10 +52,13 @@
         private void BattleForm_Load(object sender, EventArgs e)
         {
 
+            player.charInventory.Add(ItemRepository.AllInventoryItems[0]);
+
             Player_attack_btn.Visible = false;
             Enemy_attack_btn.Visible = false;
             Player_TwoHanded_attack_btn.Visible = false;
             VariousTests_lbl.Visible = false;
+            Rally_btn.Visible = false;
 
             PHenemy.Name = "PH_Huntsman";
             PHenemy.HealthPoints = 15;
@@ -129,16 +132,14 @@
                 {
                     MessageBox.Show($"{PHenemy.Name} starts the fight!");
                 }
-
-                Start_fight_btn.Dispose();
-                Enemy_attack_btn.Visible = true;
-                Player_attack_btn.Visible = true;
-                Player_TwoHanded_attack_btn.Visible = true;
-                VariousTests_lbl.Visible = true;
-                PerilousAct_CheckBox.Visible = true;
-                FightActive = true;
-
             }
+            Start_fight_btn.Dispose();
+            Enemy_attack_btn.Visible = true;
+            Player_attack_btn.Visible = true;
+            Player_TwoHanded_attack_btn.Visible = true;
+            VariousTests_lbl.Visible = true;
+            PerilousAct_CheckBox.Visible = true;
+            FightActive = true;
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -190,6 +191,12 @@
                 MessageBox.Show($"HIT! Accuracy: [{toHitDiceString}]\n" +
                                 $"Dealt {damageResult.total} damage! Damage Dice: [{damageDiceString}]");
 
+                if (PHenemy.HealthPoints <= 0)
+                {
+                    PHenemy.IsDead = true;
+                    MessageBox.Show($"{PHenemy.Name} has been defeated!");
+                }
+
                 // Handle Partial Failure (Weapon Durability)
                 if (hasOne)
                 {
@@ -231,16 +238,18 @@
         }
 
 
-        private void UpdateUI()
+        public void UpdateUI()
         {
             Char_Battle_HP_lbl.Text = $"HP: {player.HealthPoints}";
             Enemy_Battle_HP_lbl.Text = $"HP: {PHenemy.HealthPoints}";
             if (IsPerilous) label2.Text = "true";
             else label2.Text = "false";
 
+            if (PHenemy.IsDead)
+            {
+                Rally_btn.Visible = true;
+            }
         }
-
-
 
         private void Back_to_main_btn_Click(object sender, EventArgs e)
         {
@@ -253,7 +262,6 @@
         {
             if (PerilousAct_CheckBox.Checked) IsPerilous = true;
             else IsPerilous = false;
-
         }
 
         private void ComboBox_CharacteristicTest_SelectedIndexChanged(object sender, EventArgs e)
@@ -288,8 +296,6 @@
                 int sum = RollResult.Sum();
                 MessageBox.Show($"You rolled: {toHitDiceString} !");
             }
-
-
         }
 
         private void Abilities_testRoll_btn_Click(object sender, EventArgs e)
@@ -316,19 +322,57 @@
 
         private void LiftPenalties_btn_Click(object sender, EventArgs e)
         {
-            if(player.ToHitPenalty > 0 && player.DamagePenalty > 0)
+            if (player.ToHitPenalty > 0 && player.DamagePenalty > 0)
             {
                 player.ToHitPenalty--;
                 player.DamagePenalty--;
                 Penalty_lbl.Text = "";
                 MessageBox.Show("Penalties have been lifted!");
-
             }
             else
             {
                 MessageBox.Show("No active penalties.");
             }
-                
+
+        }
+
+        private void Rally_btn_Click(object sender, EventArgs e)
+        {
+            Random rally = new Random();
+
+            int dice1 = rally.Next(1, 3);
+            int dice2 = rally.Next(1, 3);
+            int dice3 = rally.Next(1, 3);
+            if (player.MajorCharacteristics.Contains("Constitution") && player.StrongAbilities.Contains("Rallying"))
+            {
+                int sumThree = dice1 + dice2 + dice3;
+                MessageBox.Show($"You rolled: {dice1}, {dice2}, {dice3} ! \nHealed for: {sumThree}");
+                player.HealthPoints += sumThree;
+                UpdateUI();
+            }
+
+            else if ((player.MajorCharacteristics.Contains("Constitution") && player.WeakAbilities.Contains("Rallying")) ||
+                (player.MinorCharacteristics.Contains("Constitution") && player.StrongAbilities.Contains("Rallying")) ||
+                (player.MediumCharacteristics.Contains("Constitution") && player.StrongAbilities.Contains("Rallying")))
+            {
+                int sumTwo = dice1 + dice2;
+                MessageBox.Show($"You rolled: {dice1}, {dice2} ! \nHealed for: {sumTwo}");
+                player.HealthPoints += sumTwo;
+                UpdateUI();
+            }
+
+            else
+            {
+                MessageBox.Show($"You rolled: {dice1} ! \nHealed for: {dice1}");
+                player.HealthPoints += dice1;
+                UpdateUI();
+            }
+        }
+
+        private void OpenInventory_btn_Click(object sender, EventArgs e)
+        {
+            InventoryForm inventoryForm = new InventoryForm(player, this);
+            inventoryForm.Show();
         }
     }
 }

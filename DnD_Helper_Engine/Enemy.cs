@@ -10,14 +10,12 @@ namespace DnD_Helper_Engine
     {
         public string Name { get; set; }
         public int HealthPoints { get; set; }
-        // Offense (damage dice)
         public int DamageDiceCount { get; set; }
         public int DamageDiceSides { get; set; }
-
-        // Defense (armor dice)
         public int DefenseDice { get; set; }
-
-        public bool IsBoss { get; set; }    
+        public bool IsBoss { get; set; } 
+        public bool IsMiniBoss { get; set; }   
+        public bool IsDead { get; set; }    
 
         static public (int d1, int d2) DiceThrow()
         {
@@ -30,9 +28,5 @@ namespace DnD_Helper_Engine
 
             return (dice1, dice2);
         }
-
-
-
-
     }
 }

@@ -243,7 +243,7 @@
             checkedListBox_Abilities.BackColor = Color.White;
             checkedListBox_Abilities.CheckOnClick = true;
             checkedListBox_Abilities.FormattingEnabled = true;
-            checkedListBox_Abilities.Items.AddRange(new object[] { "Heavy weapons", "Heavy firearms", "Light weapons", "Light firearms", "Armor", "Rallying ", "Environnement", "Human", "Esoteric", "Mechanical ", "Willpower", "Lucidity" });
+            checkedListBox_Abilities.Items.AddRange(new object[] { "Heavy weapons", "Heavy firearms", "Light weapons", "Light firearms", "Armor", "Rallying", "Environnement", "Human", "Esoteric", "Mechanical", "Willpower", "Lucidity" });
             checkedListBox_Abilities.Location = new Point(756, 326);
             checkedListBox_Abilities.Margin = new Padding(3, 4, 3, 4);
             checkedListBox_Abilities.Name = "checkedListBox_Abilities";

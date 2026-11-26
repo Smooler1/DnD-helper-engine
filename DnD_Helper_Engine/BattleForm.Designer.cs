@@ -47,6 +47,8 @@
             Abilities_testRoll_btn = new Button();
             LiftPenalties_btn = new Button();
             Penalty_lbl = new Label();
+            Rally_btn = new Button();
+            OpenInventory_btn = new Button();
             SuspendLayout();
             // 
             // Char_Battle_Name_lbl
@@ -122,9 +124,9 @@
             // 
             // Player_attack_btn
             // 
-            Player_attack_btn.Location = new Point(30, 151);
+            Player_attack_btn.Location = new Point(30, 116);
             Player_attack_btn.Name = "Player_attack_btn";
-            Player_attack_btn.Size = new Size(141, 33);
+            Player_attack_btn.Size = new Size(154, 33);
             Player_attack_btn.TabIndex = 7;
             Player_attack_btn.Text = "Attack";
             Player_attack_btn.UseVisualStyleBackColor = true;
@@ -132,7 +134,7 @@
             // 
             // Enemy_attack_btn
             // 
-            Enemy_attack_btn.Location = new Point(1167, 151);
+            Enemy_attack_btn.Location = new Point(1167, 116);
             Enemy_attack_btn.Name = "Enemy_attack_btn";
             Enemy_attack_btn.Size = new Size(141, 33);
             Enemy_attack_btn.TabIndex = 8;
@@ -142,9 +144,9 @@
             // 
             // Player_TwoHanded_attack_btn
             // 
-            Player_TwoHanded_attack_btn.Location = new Point(30, 206);
+            Player_TwoHanded_attack_btn.Location = new Point(30, 155);
             Player_TwoHanded_attack_btn.Name = "Player_TwoHanded_attack_btn";
-            Player_TwoHanded_attack_btn.Size = new Size(141, 33);
+            Player_TwoHanded_attack_btn.Size = new Size(154, 33);
             Player_TwoHanded_attack_btn.TabIndex = 9;
             Player_TwoHanded_attack_btn.Text = "Two-handed Attack";
             Player_TwoHanded_attack_btn.UseVisualStyleBackColor = true;
@@ -153,7 +155,7 @@
             // 
             VariousTests_lbl.AutoSize = true;
             VariousTests_lbl.Font = new Font("Segoe UI", 12.1636362F);
-            VariousTests_lbl.Location = new Point(405, 75);
+            VariousTests_lbl.Location = new Point(340, 36);
             VariousTests_lbl.Name = "VariousTests_lbl";
             VariousTests_lbl.Size = new Size(52, 25);
             VariousTests_lbl.TabIndex = 11;
@@ -162,7 +164,7 @@
             // PerilousAct_CheckBox
             // 
             PerilousAct_CheckBox.AutoSize = true;
-            PerilousAct_CheckBox.Location = new Point(30, 261);
+            PerilousAct_CheckBox.Location = new Point(30, 200);
             PerilousAct_CheckBox.Name = "PerilousAct_CheckBox";
             PerilousAct_CheckBox.Size = new Size(75, 23);
             PerilousAct_CheckBox.TabIndex = 12;
@@ -183,7 +185,7 @@
             // ComboBox_CharacteristicTest
             // 
             ComboBox_CharacteristicTest.FormattingEnabled = true;
-            ComboBox_CharacteristicTest.Location = new Point(271, 132);
+            ComboBox_CharacteristicTest.Location = new Point(204, 83);
             ComboBox_CharacteristicTest.Name = "ComboBox_CharacteristicTest";
             ComboBox_CharacteristicTest.Size = new Size(139, 27);
             ComboBox_CharacteristicTest.TabIndex = 14;
@@ -192,14 +194,14 @@
             // ComboBox_AbilitiesTest
             // 
             ComboBox_AbilitiesTest.FormattingEnabled = true;
-            ComboBox_AbilitiesTest.Location = new Point(444, 132);
+            ComboBox_AbilitiesTest.Location = new Point(377, 83);
             ComboBox_AbilitiesTest.Name = "ComboBox_AbilitiesTest";
             ComboBox_AbilitiesTest.Size = new Size(139, 27);
             ComboBox_AbilitiesTest.TabIndex = 15;
             // 
             // Characteristics_testRoll_btn
             // 
-            Characteristics_testRoll_btn.Location = new Point(297, 165);
+            Characteristics_testRoll_btn.Location = new Point(230, 116);
             Characteristics_testRoll_btn.Name = "Characteristics_testRoll_btn";
             Characteristics_testRoll_btn.Size = new Size(86, 26);
             Characteristics_testRoll_btn.TabIndex = 16;
@@ -209,7 +211,7 @@
             // 
             // Abilities_testRoll_btn
             // 
-            Abilities_testRoll_btn.Location = new Point(470, 165);
+            Abilities_testRoll_btn.Location = new Point(403, 116);
             Abilities_testRoll_btn.Name = "Abilities_testRoll_btn";
             Abilities_testRoll_btn.Size = new Size(86, 26);
             Abilities_testRoll_btn.TabIndex = 17;
@@ -219,7 +221,7 @@
             // 
             // LiftPenalties_btn
             // 
-            LiftPenalties_btn.Location = new Point(271, 251);
+            LiftPenalties_btn.Location = new Point(216, 148);
             LiftPenalties_btn.Name = "LiftPenalties_btn";
             LiftPenalties_btn.Size = new Size(114, 26);
             LiftPenalties_btn.TabIndex = 18;
@@ -235,11 +237,33 @@
             Penalty_lbl.Size = new Size(0, 19);
             Penalty_lbl.TabIndex = 19;
             // 
+            // Rally_btn
+            // 
+            Rally_btn.Location = new Point(388, 148);
+            Rally_btn.Name = "Rally_btn";
+            Rally_btn.Size = new Size(114, 26);
+            Rally_btn.TabIndex = 20;
+            Rally_btn.Text = "Rally";
+            Rally_btn.UseVisualStyleBackColor = true;
+            Rally_btn.Click += Rally_btn_Click;
+            // 
+            // OpenInventory_btn
+            // 
+            OpenInventory_btn.Location = new Point(102, 194);
+            OpenInventory_btn.Name = "OpenInventory_btn";
+            OpenInventory_btn.Size = new Size(82, 29);
+            OpenInventory_btn.TabIndex = 21;
+            OpenInventory_btn.Text = "Inventory";
+            OpenInventory_btn.UseVisualStyleBackColor = true;
+            OpenInventory_btn.Click += OpenInventory_btn_Click;
+            // 
             // BattleForm
             // 
             AutoScaleDimensions = new SizeF(8F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1358, 572);
+            Controls.Add(OpenInventory_btn);
+            Controls.Add(Rally_btn);
             Controls.Add(Penalty_lbl);
             Controls.Add(LiftPenalties_btn);
             Controls.Add(Abilities_testRoll_btn);
@@ -287,5 +311,7 @@
         private Button Abilities_testRoll_btn;
         private Button LiftPenalties_btn;
         private Label Penalty_lbl;
+        private Button Rally_btn;
+        private Button OpenInventory_btn;
     }
 }

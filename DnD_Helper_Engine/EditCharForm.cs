@@ -273,9 +273,7 @@ namespace DnD_Helper_Engine
             RefreshStatsBox();
         }
 
-        private void AbilitiesItemCheck(
-            object sender,
-            ItemCheckEventArgs e)
+        private void AbilitiesItemCheck(object sender, ItemCheckEventArgs e)
         {
             if (isLoading)
             {

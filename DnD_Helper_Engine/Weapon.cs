@@ -16,8 +16,6 @@ namespace DnD_Helper_Engine
         public int Durability { get; set; }
         public int DamageDiceCount { get; set; }  // e.g. 2 for 2D4
         public int DamageDiceSides { get; set; }  // e.g. 4 for D4
-
-
         public WeaponKind Kind { get; set; }
     }
     public enum WeaponKind
