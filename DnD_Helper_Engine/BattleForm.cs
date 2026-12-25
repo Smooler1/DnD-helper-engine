@@ -182,7 +182,8 @@ namespace DnD_Helper_Engine
                 var damageResult = CombatSystem.CalculateDamage(
                     Math.Max(1, finalDmgCount),
                     player.EquippedWeapon.DamageDiceSides,
-                    PHenemy.DefenseDice);
+                    PHenemy.DefenseDice,
+                    0);
 
                 string damageDiceString = string.Join(", ", damageResult.rolls);
 
@@ -221,7 +222,8 @@ namespace DnD_Helper_Engine
             var result = CombatSystem.CalculateDamage(
                 PHenemy.DamageDiceCount,
                 PHenemy.DamageDiceSides,
-                player.EquippedArmor.ArmorDice);
+                player.EquippedArmor.ArmorDice,
+                CombatSystem.StatsDice(player));
 
             // 2. Extract values from the result
             int damage = result.total;
@@ -317,7 +319,6 @@ namespace DnD_Helper_Engine
                 int sum = RollResult.Sum();
                 MessageBox.Show($"You rolled: {toHitDiceString} ! \nSum: {sum}");
             }
-
         }
 
         private void LiftPenalties_btn_Click(object sender, EventArgs e)
@@ -333,7 +334,6 @@ namespace DnD_Helper_Engine
             {
                 MessageBox.Show("No active penalties.");
             }
-
         }
 
         private void Rally_btn_Click(object sender, EventArgs e)

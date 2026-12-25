@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -13,7 +14,12 @@ namespace DnD_Helper_Engine
         public string Name { get; set; }
         public string Type { get; set; }
         public string SpecialEffect { get; set; }
-        public int ArmorDice { get; set; }
+        public int ArmorDice => Type switch
+        {
+            "intermediate" => 3,
+            "light" => 1,
+            _ => 0
+        };
     }
     public static class ArmorRepository
     {

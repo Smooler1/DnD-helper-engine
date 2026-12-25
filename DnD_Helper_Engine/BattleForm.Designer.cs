@@ -33,7 +33,7 @@
             Char_Battle_HP_lbl = new Label();
             Enemy_Battle_HP_lbl = new Label();
             Start_fight_btn = new Button();
-            label1 = new Label();
+            LocationName_lbl = new Label();
             Back_to_main_btn = new Button();
             Player_attack_btn = new Button();
             Enemy_attack_btn = new Button();
@@ -101,16 +101,16 @@
             Start_fight_btn.UseVisualStyleBackColor = true;
             Start_fight_btn.Click += Start_fight_btn_Click;
             // 
-            // label1
+            // LocationName_lbl
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 15.1636362F);
-            label1.Location = new Point(552, 517);
-            label1.Name = "label1";
-            label1.Size = new Size(178, 32);
-            label1.TabIndex = 5;
-            label1.Text = "Location_Name";
-            label1.Click += label1_Click;
+            LocationName_lbl.AutoSize = true;
+            LocationName_lbl.Font = new Font("Segoe UI", 15.1636362F);
+            LocationName_lbl.Location = new Point(552, 517);
+            LocationName_lbl.Name = "LocationName_lbl";
+            LocationName_lbl.Size = new Size(178, 32);
+            LocationName_lbl.TabIndex = 5;
+            LocationName_lbl.Text = "Location_Name";
+            LocationName_lbl.Click += label1_Click;
             // 
             // Back_to_main_btn
             // 
@@ -176,7 +176,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(853, 510);
+            label2.Location = new Point(216, 177);
             label2.Name = "label2";
             label2.Size = new Size(45, 19);
             label2.TabIndex = 13;
@@ -277,7 +277,7 @@
             Controls.Add(Enemy_attack_btn);
             Controls.Add(Player_attack_btn);
             Controls.Add(Back_to_main_btn);
-            Controls.Add(label1);
+            Controls.Add(LocationName_lbl);
             Controls.Add(Start_fight_btn);
             Controls.Add(Enemy_Battle_HP_lbl);
             Controls.Add(Char_Battle_HP_lbl);
@@ -297,7 +297,7 @@
         private Label Char_Battle_HP_lbl;
         private Label Enemy_Battle_HP_lbl;
         private Button Start_fight_btn;
-        private Label label1;
+        private Label LocationName_lbl;
         private Button Back_to_main_btn;
         private Button Player_attack_btn;
         private Button Enemy_attack_btn;
